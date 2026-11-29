@@ -6,7 +6,7 @@ SEED="""S.vault=[{kind:'link',id:'L1',title:'Example',url:'https://example.com'}
 S.subjects=[{kind:'folder',subj:true,id:'S1',title:'رياضيات 2',color:'#00e0ff',shape:0,status:'done',children:[{kind:'link',id:'M1',title:'سلايدات',url:'https://math.test'}]},
  {kind:'folder',subj:true,id:'S2',title:'فيزياء',color:'#ffb703',shape:1,status:'reg',children:[{kind:'link',id:'P1',title:'مسائل',url:'https://phys.test'}]},
  {kind:'folder',subj:true,id:'S3',title:'برمجة',color:'#ff4d6d',shape:2,children:[]}];
-S.imports=[];prep(S.vault);prep(S.subjects);UI.tab='subjects';UI.path=[];UI.spath=[];UI.subjF='all';render()"""
+S.imports=[];prep(S.vault);prep(S.subjects);UI.tab='subjects';UI.paths.vault=[];UI.paths.subjects=[];UI.subjF='all';render()"""
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
@@ -20,7 +20,7 @@ async def main():
     ok('filter chips show counts',await pg.evaluate("document.querySelector('#main').innerText.includes('مخلصهم (1)')&&document.querySelector('#main').innerText.includes('الكل (3)')"))
     await pg.click('[data-act=subjf][data-v="done"]'); await pg.wait_for_timeout(300)
     ok('filter shows only finished',await pg.evaluate("document.querySelector('#main').innerText.includes('رياضيات 2')&&!document.querySelector('#main').innerText.includes('فيزياء')"))
-    await pg.screenshot(path='/downloads/rb_subj_status_filter.png')
+    await pg.screenshot(path='/tmp/rb_subj_status_filter.png')
     await pg.click('[data-act=subjf][data-v="all"]'); await pg.wait_for_timeout(300)
 
     # set status from the menu dialog
@@ -54,7 +54,7 @@ async def main():
     ok('subject backup asks one file or per subject',await pg.evaluate("!!document.querySelector('#dlg select[name=mode]')"))
     await pg.select_option('#dlg select[name=mode]','each'); await pg.click('[data-ok="1"]'); await pg.wait_for_timeout(300)
     ok('subject picker lists subjects',await pg.evaluate("document.querySelectorAll('#dlg input[name^=s_]').length===3"))
-    await pg.screenshot(path='/downloads/rb_subj_backup_pick.png')
+    await pg.screenshot(path='/tmp/rb_subj_backup_pick.png')
     await pg.check('#dlg input[name="s_S2"]'); await pg.click('[data-ok="1"]'); await pg.wait_for_timeout(300)
     ok('scope returns chosen subjects',await pg.evaluate("!!window._sc&&window._sc.scope==='subjects'&&window._sc.mode==='each'&&window._sc.ids.length===1"),await pg.evaluate("window._sc"))
 

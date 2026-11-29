@@ -6,7 +6,7 @@ SEED="""S.vault=[{kind:'link',id:'L1',title:'Example',url:'https://example.com'}
 S.subjects=[{kind:'folder',subj:true,id:'S1',title:'رياضيات 2',color:'#00e0ff',shape:0,status:'done',children:[]},
  {kind:'folder',subj:true,id:'S2',title:'فيزياء',color:'#ffb703',shape:1,status:'reg',children:[]},
  {kind:'folder',subj:true,id:'S3',title:'برمجة',color:'#ff4d6d',shape:2,status:'todo',children:[]}];
-S.imports=[];prep(S.vault);prep(S.subjects);UI.tab='subjects';UI.path=[];UI.spath=[];UI.subjF='all';migrateStatuses();render()"""
+S.imports=[];prep(S.vault);prep(S.subjects);UI.tab='subjects';UI.paths.vault=[];UI.paths.subjects=[];UI.subjF='all';migrateStatuses();render()"""
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])

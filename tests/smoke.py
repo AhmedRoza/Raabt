@@ -11,7 +11,7 @@ async def main():
     await pg.goto('file:///tmp/test.html'); await pg.wait_for_timeout(700)
     await pg.evaluate(SEED); await pg.wait_for_timeout(300)
     for tab in ['vault','subjects','imports','images','settings']:
-        for view in ['grid','list','tree','album','explorer','mac','hex']:
+        for view in ['grid','list','tree','album','explorer','mac','hex','poster','chips','strip']:
             await pg.evaluate(f"UI.tab='{tab}';S.settings.view='{view}';render();0"); await pg.wait_for_timeout(60)
     # dialogs
     for fn in ['addLink(\'vault\')','addFolder(\'vault\')','addSubject()','manualBackup()','askScope(\'تست\',\'تم\')','searchAll(S.vault,"رابط")','(()=>{UI.trashOpen=true;render()})()','exportDlg()','editNode(\'F1\')','editNode(\'L1\')','subjectStatus(\'S1\')','quickNote(\'L1\')','addToSubject([\'L2\'])','pickTree(\'تست\',\'تم\')','pickSubjects()','showMenu(\'F1\',\'vault\',50,50)']:

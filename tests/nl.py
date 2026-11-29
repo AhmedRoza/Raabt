@@ -7,7 +7,7 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']); pg=await b.new_page(viewport={'width':1180,'height':820}); errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e))); pg.set_default_timeout(5000)
-    await pg.expose_function('rbArt',lambda n: base64.b64encode(open('/home/sandbox/raabt/shell/art/'+n,'rb').read()).decode() if os.path.exists('/home/sandbox/raabt/shell/art/'+n) else '')
+    await pg.expose_function('rbArt',lambda n: base64.b64encode(open('shell/art/'+n,'rb').read()).decode() if os.path.exists('shell/art/'+n) else '')
     await pg.goto('file:///tmp/test.html'); await pg.wait_for_timeout(500)
     await pg.evaluate("const m={};BIN.write=async(d,n,u)=>{m[d+n]=u;return true};BIN.del=async()=>1;BIN.read=async(d,n)=>m[d+n]||null")
     await pg.evaluate("S.vault=[{kind:'folder',id:'F1',title:'منشورات',color:'#7c5cff',shape:0,children:[]},{kind:'folder',id:'F2',title:'شغل',color:'#ff4d6d',shape:1,children:[]},{kind:'link',id:'L1',title:'Example',url:'https://example.com'}];prep(S.vault);render()")
@@ -19,7 +19,7 @@ async def main():
     await pg.click('#imglib'); await pg.wait_for_timeout(900)
     n=await pg.evaluate("[document.querySelectorAll('.libp .lt').length,document.querySelectorAll('.libp [data-lk^=u]').length]"); print(n)
     ok('library shows 41 ready + 1 mine',n==[42,1],n)
-    await pg.screenshot(path='/downloads/shot_library.png')
+    await pg.screenshot(path='/tmp/shot_library.png')
     await pg.click('.libp [data-lk=a09]'); await pg.wait_for_timeout(400)
     ok('picked art sets preview',await pg.evaluate("document.querySelector('#dlg input[name=imgdata]').value.startsWith('data:image/webp')"))
     await pg.click('[data-ok="1"]'); await pg.wait_for_timeout(500)
@@ -31,6 +31,6 @@ async def main():
     ok('own wide image keeps aspect (no crop/stretch)',dims[0]==300 and dims[1]==100,dims)
     bg=await pg.evaluate("(()=>{const e=document.querySelector('[data-bgi=\"F1\"]');const s=getComputedStyle(e);return [s.backgroundSize,s.backgroundRepeat]})()"); print(bg)
     ok('folder icon drawn with contain',bg[0]=='contain')
-    await pg.wait_for_timeout(300); await pg.screenshot(path='/downloads/shot_folder_art.png')
+    await pg.wait_for_timeout(300); await pg.screenshot(path='/tmp/shot_folder_art.png')
     print('errors',errs,sum(R),'/',len(R)); await b.close()
 asyncio.run(main())

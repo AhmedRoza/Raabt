@@ -18,11 +18,11 @@ async def main():
     print(r[:4]); ok('15 themes',len(r)==15); ok('all black bg',all(x[1] in('#000','#000000') for x in r),[x[1] for x in r if x[1] not in('#000','#000000')])
     await pg.evaluate("S.settings.theme=0;applyTheme()")
     # navigation: double-click folder enters
-    await pg.dblclick('.card.fol >> nth=0'); ok('dblclick enters folder',await pg.evaluate("UI.path.length")==1)
-    await pg.click('[data-act=back]'); ok('back',await pg.evaluate("UI.path.length")==0)
-    await pg.click('[data-act=fwd]'); ok('fwd',await pg.evaluate("UI.path.length")==1)
-    await pg.click('[data-act=up]'); ok('up',await pg.evaluate("UI.path.length")==0)
-    await pg.dblclick('.card.fol >> nth=0'); await pg.keyboard.press('Alt+ArrowLeft'); ok('alt+left',await pg.evaluate("UI.path.length")==0)
+    await pg.dblclick('.card.fol >> nth=0'); ok('dblclick enters folder',await pg.evaluate("UI.paths.vault.length")==1)
+    await pg.click('[data-act=back]'); ok('back',await pg.evaluate("UI.paths.vault.length")==0)
+    await pg.click('[data-act=fwd]'); ok('fwd',await pg.evaluate("UI.paths.vault.length")==1)
+    await pg.click('[data-act=up]'); ok('up',await pg.evaluate("UI.paths.vault.length")==0)
+    await pg.dblclick('.card.fol >> nth=0'); await pg.keyboard.press('Alt+ArrowLeft'); ok('alt+left',await pg.evaluate("UI.paths.vault.length")==0)
     # side panel
     await pg.click('[data-act=side]'); await pg.wait_for_timeout(300); ok('side open',await pg.evaluate("!$('#side').hidden"))
     await pg.screenshot(path='/tmp/shot_side.png')
