@@ -161,3 +161,33 @@ func TestMirrorRestoreBytesAfterImagesDirGone(t *testing.T) {
 		}
 	}
 }
+
+func TestDayFolderImages(t *testing.T) {
+	d := t.TempDir()
+	if !binWrite(d, "images", "old1.png", "QUJD", true, true) {
+		t.Fatal("flat write")
+	}
+	if !binWrite(d, "images", "2026-11-29/n1.png", "REVG", true, true) {
+		t.Fatal("day write")
+	}
+	if binWrite(d, "images", "../x/n1.png", "REVG", true, true) || binWrite(d, "images", "2026-11-29/../a.png", "REVG", true, true) || binWrite(d, "fonts", "2026-11-29/a.bin", "REVG", true, true) || binWrite(d, "images", "2026-1-29/a.png", "REVG", true, true) {
+		t.Fatal("bad path accepted")
+	}
+	if binSize(d, "images", "2026-11-29/n1.png") != 3 || binSize(d, "images", "old1.png") != 3 {
+		t.Fatal("size")
+	}
+	if n := mirrorImages(d, "backup"); n != 2 {
+		t.Fatalf("backup copied %d", n)
+	}
+	os.Remove(filepath.Join(d, "images", "2026-11-29", "n1.png"))
+	os.Remove(filepath.Join(d, "images", "old1.png"))
+	if n := mirrorImages(d, "restore"); n != 2 {
+		t.Fatalf("restore %d", n)
+	}
+	if binRead(d, "images", "2026-11-29/n1.png", 0, 3) != "REVG" || binRead(d, "images", "old1.png", 0, 3) != "QUJD" {
+		t.Fatal("restored bytes")
+	}
+	if !binDel(d, "images", "2026-11-29/n1.png") || binSize(d, "images", "2026-11-29/n1.png") != -1 {
+		t.Fatal("del")
+	}
+}

@@ -119,6 +119,20 @@ func main() {
 	w.Bind("rbSave", func(name, data string) bool { return saveFile(dataDir(), name, data) })
 	w.Bind("rbSaveTo", func(dir, name, data string) bool { return saveFileTo(dir, name, data) })
 	w.Bind("rbPickDir", func() string { return pickFolder("اختار مكان النسخ الاحتياطي") })
+	w.Bind("rbAppDir", func() string {
+		exe, _ := os.Executable()
+		return filepath.Dir(exe)
+	})
+	w.Bind("rbOpenDir", func(dir string) {
+		dir = filepath.Clean(dir)
+		if dir == "" || !filepath.IsAbs(dir) {
+			return
+		}
+		_ = os.MkdirAll(dir, 0o755)
+		p, _ := windows.UTF16PtrFromString(dir)
+		op, _ := windows.UTF16PtrFromString("open")
+		_ = windows.ShellExecute(0, op, p, nil, nil, windows.SW_SHOWNORMAL)
+	})
 	w.Bind("rbOpen", func(u, browser string) {
 		// No cmd.exe: ShellExecute passes the URL as one argument, so &, %, ^ in a URL cannot run commands.
 		if !(strings.HasPrefix(u, "http://") || strings.HasPrefix(u, "https://")) || strings.ContainsAny(u, "\"\r\n ") {
@@ -148,7 +162,9 @@ func main() {
 	initTray(uintptr(w.Window()))
 	w.Bind("rbTray", func(on bool) { setTray(on) })
 	w.Bind("rbHotkey", func(on bool, mods, vk int) bool { return setHotkey(on, uint32(mods), uint32(vk)) })
-	w.Bind("rbBinWrite", func(sub, name, b64 string, first, last bool) bool { return binWrite(dataDir(), sub, name, b64, first, last) })
+	w.Bind("rbBinWrite", func(sub, name, b64 string, first, last bool) bool {
+		return binWrite(dataDir(), sub, name, b64, first, last)
+	})
 	w.Bind("rbBinSize", func(sub, name string) int { return int(binSize(dataDir(), sub, name)) })
 	w.Bind("rbBinRead", func(sub, name string, off, n int) string { return binRead(dataDir(), sub, name, int64(off), int64(n)) })
 	w.Bind("rbBinDel", func(sub, name string) bool { return binDel(dataDir(), sub, name) })

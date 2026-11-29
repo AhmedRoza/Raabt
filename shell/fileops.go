@@ -4,6 +4,8 @@ import (
 	"encoding/base64"
 	"os"
 	"path/filepath"
+	"regexp"
+	"strings"
 )
 
 // saveFile writes atomically (tmp + rename) and keeps one rolling .bak of the previous content.
@@ -68,8 +70,21 @@ func safeBinName(n string) bool {
 	return true
 }
 
+var dayRe = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
+
+// binPath: images may live in one per-day folder ("YYYY-MM-DD/name"); old flat files keep working.
 func binPath(dir, sub, name string) string {
-	if !binSubs[sub] || !safeBinName(name) {
+	if !binSubs[sub] {
+		return ""
+	}
+	if i := strings.IndexByte(name, '/'); i >= 0 {
+		day, base := name[:i], name[i+1:]
+		if sub != "images" || !dayRe.MatchString(day) || !safeBinName(base) {
+			return ""
+		}
+		return filepath.Join(dir, sub, day, base)
+	}
+	if !safeBinName(name) {
 		return ""
 	}
 	return filepath.Join(dir, sub, name)
@@ -147,7 +162,8 @@ func binDel(dir, sub, name string) bool {
 }
 
 // mirrorImages: "backup" makes backups/images an exact copy of images (stale files removed);
-// "restore" copies back only the files that are missing from images. Returns the number of files copied.
+// "restore" copies back only the files that are missing from images. Includes the per-day folders.
+// Returns the number of files copied.
 func mirrorImages(dir, mode string) int {
 	src, dst := filepath.Join(dir, "images"), filepath.Join(dir, "backups", "images")
 	if mode == "restore" {
@@ -158,6 +174,20 @@ func mirrorImages(dir, mode string) int {
 	if os.MkdirAll(dst, 0o755) != nil {
 		return -1
 	}
+	n := mirrorFlat(src, dst, mode)
+	ents, _ := os.ReadDir(src)
+	for _, e := range ents {
+		if e.IsDir() && dayRe.MatchString(e.Name()) {
+			if os.MkdirAll(filepath.Join(dst, e.Name()), 0o755) != nil {
+				continue
+			}
+			n += mirrorFlat(filepath.Join(src, e.Name()), filepath.Join(dst, e.Name()), mode)
+		}
+	}
+	return n
+}
+
+func mirrorFlat(src, dst, mode string) int {
 	ents, _ := os.ReadDir(src)
 	n := 0
 	have := map[string]bool{}
@@ -202,7 +232,7 @@ func saveFileTo(dir, name, data string) bool {
 	if dir == "" || !filepath.IsAbs(dir) {
 		return false
 	}
-	if st, err := os.Stat(dir); err != nil || !st.IsDir() {
+	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return false
 	}
 	p := filepath.Join(dir, filepath.Base(name))
