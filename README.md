@@ -92,7 +92,7 @@ No server, no account, no sync, no telemetry. One folder on your disk, and it is
 |---|---|
 | ![The vault](docs/screenshots/01-vault.png) | ![Search](docs/screenshots/02-search.png) |
 
-| Subjects and statuses | Import from a browser |
+| Subjects and materials sections | Import from a browser |
 |---|---|
 | ![Subjects](docs/screenshots/03-subjects.png) | ![Import](docs/screenshots/04-import.png) |
 
@@ -101,6 +101,10 @@ No server, no account, no sync, no telemetry. One folder on your disk, and it is
 | ![Images](docs/screenshots/05-images.png) | ![Backups](docs/screenshots/06-backup.png) |
 
 ![Editing subject statuses](docs/screenshots/07-statuses.png)
+
+| Statistics | The bag |
+|---|---|
+| ![Statistics](docs/screenshots/08-stats.png) | ![The bag](docs/screenshots/09-bag.png) |
 
 ## Run it
 
