@@ -11,7 +11,7 @@
 [![Go](https://img.shields.io/badge/Go-WebView2-00ADD8?style=flat-square&logo=go&logoColor=white)](#tech-stack)
 [![Rust](https://img.shields.io/badge/Rust-WASM-000000?style=flat-square&logo=rust&logoColor=white)](#tech-stack)
 [![Size](https://img.shields.io/badge/size-10%20MB-7c5cff?style=flat-square)](#tech-stack)
-[![Version](https://img.shields.io/badge/version-v1.1.0-ff4d6d?style=flat-square)](https://github.com/AhmedRoza/Raabt/releases/latest)
+[![Version](https://img.shields.io/badge/version-v1.2.0-ff4d6d?style=flat-square)](https://github.com/AhmedRoza/Raabt/releases/latest)
 
 ---
 
@@ -26,29 +26,44 @@ No server, no account, no sync, no telemetry. One folder on your disk, and it is
 ### A vault arranged your way
 - Folders inside folders, at any depth, with custom colors and artwork.
 - Tags and a short note on every link, shown right under it.
-- 41 built-in folder images, or add your own from your machine.
+- 41 built-in folder images, or add your own from your machine. Your images are grouped in collapsible per-day groups, newest first.
 - Drag and drop to reorder anything.
-- Full dark theme and a light theme, plus custom accent colors that are kept for both.
+- Five layouts to browse in: the pentagon view, large cards, small pills and wide strips.
+- Right-click any item for the same menu as its three dots. Drag an item onto the up arrow to move it up one level.
+- A home button next to the back and forward arrows (also `Alt + Home`) jumps to the first screen.
+- Folders you open often appear as "most opened" cards at the top of each vault.
+- Long lists load 200 items at a time and keep loading as you scroll.
+- Full dark theme and a light theme, plus custom accent colors that are kept for both. In dark mode site logos are replaced by letters (a setting brings the logos back).
 - Pick from the bundled fonts or use the ones already installed on your PC.
 
-### Your own sections
-- Create extra sections that behave exactly like the vault: folders, drag and drop, search, trash, their own statuses, and their own backup.
-- The built-in sections stay where they are; the ones you create sit next to them and can be renamed, reordered or removed.
+### Your own vaults
+- Create extra vaults that behave exactly like the main one: folders, drag and drop, search, trash, their own statuses, and their own backup.
+- The main vault is called "Vault 1" and can be renamed. A vault bar with a lock icon shows every vault, with a "new vault" button, in the main vault and inside each of your vaults.
+- Dragging between vaults asks whether to move or copy, and can be undone.
+
+### The bag
+- Collect items from anywhere into the bag in the side panel: drag them in, press `Ctrl + Shift + B`, or use "put in bag" in the menu.
+- Then move them here, copy them here, or empty the bag.
 
 ### Subjects
 - Each subject (a course, a term, a project) is a section of its own with folders and links inside.
 - Statuses out of the box — *to enroll*, *enrolled*, *finished* — and you can rename them, add new ones, or delete them.
 - Any folder or link from the vault can be dropped into a subject.
+- Subjects can be grouped under materials sections: add, rename or delete a section, and drag a subject onto one. Subjects without a section appear under "No section", and deleting a section never deletes its subjects.
+- Every materials section has its own backup from its menu, named after the section, date and time.
 
 ### Instant search
 - `Ctrl + K` or `Ctrl + F` from anywhere, searching the current section or every section.
 - Filter by subject or tag, and open a result straight away.
+- A tag button searches in tags only, with suggestions and counts as you type.
+- The search box pulses as you type (switched off by reduced motion).
 
 ### Import from browsers
 - Import the bookmarks file from Chrome, Firefox, Brave, Edge and others.
 - Raabt asks whether this is a new import or an overwrite of an earlier import from the same browser, confirms before running, and can undo it afterwards.
 - An overwrite keeps your edits: names, images, tags and notes.
 - A mobile-app import mode reads the same HTML bookmarks file.
+- Drop a folder from Explorer onto the window to import its subfolders and `.url` files as folders and links, after a confirmation.
 
 ### Export and backup
 - Export to HTML that opens in any browser, plus Excel, Word and PDF.
@@ -66,7 +81,9 @@ No server, no account, no sync, no telemetry. One folder on your disk, and it is
 - Open every link in a folder in one click.
 - Start with Windows, tray icon, and a global hotkey (`Ctrl + Alt + R` by default) — all off until you enable them yourself in Settings.
 - A PIN lock if you want the vault to yourself.
-- A statistics strip on the home screen: links, folders and sections, with a per-section breakdown.
+- A statistics strip on the home screen: links, folders and sections, with a per-section breakdown, plus a donut of links per vault, top sites, a 14-day activity chart and a subject-status donut. It refreshes by itself while open.
+- Choose how links open: the default browser, or ask every time (a folder's own browser choice still wins).
+- Click the logo for the About window.
 - Reduce-motion support, and a switch in Settings to turn the animated wordmark off.
 
 ## Screenshots
