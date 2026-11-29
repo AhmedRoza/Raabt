@@ -11,7 +11,7 @@
 [![Go](https://img.shields.io/badge/Go-WebView2-00ADD8?style=flat-square&logo=go&logoColor=white)](#tech-stack)
 [![Rust](https://img.shields.io/badge/Rust-WASM-000000?style=flat-square&logo=rust&logoColor=white)](#tech-stack)
 [![Size](https://img.shields.io/badge/size-10%20MB-7c5cff?style=flat-square)](#tech-stack)
-[![Version](https://img.shields.io/badge/version-v1.2.0-ff4d6d?style=flat-square)](https://github.com/AhmedRoza/Raabt/releases/latest)
+[![Version](https://img.shields.io/badge/version-v1.2.1-ff4d6d?style=flat-square)](https://github.com/AhmedRoza/Raabt/releases/latest)
 
 ---
 
