@@ -88,23 +88,62 @@ No server, no account, no sync, no telemetry. One folder on your disk, and it is
 
 ## Screenshots
 
-| The vault | Search |
-|---|---|
-| ![The vault](docs/screenshots/01-vault.png) | ![Search](docs/screenshots/02-search.png) |
+<p align="center">
+  <img src="docs/screenshots/01-vault.png" alt="The vault" width="100%"><br>
+  <b>The vault</b><br>
+  <sub>Nested folders with colors and artwork, a vault bar, tags and notes on every link.</sub>
+</p>
 
-| Subjects and materials sections | Import from a browser |
-|---|---|
-| ![Subjects](docs/screenshots/03-subjects.png) | ![Import](docs/screenshots/04-import.png) |
-
-| Folder images | Backups |
-|---|---|
-| ![Images](docs/screenshots/05-images.png) | ![Backups](docs/screenshots/06-backup.png) |
-
-![Editing subject statuses](docs/screenshots/07-statuses.png)
-
-| Statistics | The bag |
-|---|---|
-| ![Statistics](docs/screenshots/08-stats.png) | ![The bag](docs/screenshots/09-bag.png) |
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/02-search.png" alt="Instant search" width="100%"><br>
+      <b>Instant search</b><br>
+      <sub>Search the current section or every section, with subject and tag filters.</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/09-bag.png" alt="The bag" width="100%"><br>
+      <b>The bag</b><br>
+      <sub>Collect items from anywhere, then move or copy them in one step.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/03-subjects.png" alt="Materials sections" width="100%"><br>
+      <b>Materials sections</b><br>
+      <sub>Group subjects into sections, each subject with its own status.</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/07-statuses.png" alt="Editable statuses" width="100%"><br>
+      <b>Editable statuses</b><br>
+      <sub>Rename, add or remove the statuses your subjects use.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/04-import.png" alt="Browser import" width="100%"><br>
+      <b>Browser import</b><br>
+      <sub>Import a bookmarks file as new, or overwrite an earlier import safely.</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/05-images.png" alt="Folder images" width="100%"><br>
+      <b>Folder images</b><br>
+      <sub>Your own pictures, grouped by day, next to the built-in set.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/06-backup.png" alt="Backups" width="100%"><br>
+      <b>Backups</b><br>
+      <sub>A schedule, a destination and a restore button for every section.</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/08-stats.png" alt="Statistics" width="100%"><br>
+      <b>Statistics</b><br>
+      <sub>Links per vault, top sites, recent activity and subject status.</sub>
+    </td>
+  </tr>
+</table>
 
 ## Run it
 
