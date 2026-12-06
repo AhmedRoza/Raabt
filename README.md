@@ -28,7 +28,7 @@ No server, no account, no sync, no telemetry. One folder on your disk, and it is
 - Tags and a short note on every link, shown right under it.
 - 41 built-in folder images, or add your own from your machine. Your images are grouped in collapsible per-day groups, newest first.
 - Drag and drop to reorder anything.
-- Five layouts to browse in: the pentagon view, large cards, small pills and wide strips.
+- Eleven layouts to browse in: grid, list, tree, album, dense, Explorer (large icons), Mac (Finder), the pentagon view, large cards, small pills and wide strips.
 - Right-click any item for the same menu as its three dots. Drag an item onto the up arrow to move it up one level.
 - A home button next to the back and forward arrows (also `Alt + Home`) jumps to the first screen.
 - Folders you open often appear as "most opened" cards at the top of each vault.
